@@ -150,17 +150,8 @@
 
 static void sntp_set_system_time(u32_t sec, u32_t frac)
 {
-
-  //convert ntp frac to microseconds
-  //useconds is divided by 1000 to get ms
-  u32_t subsecond = SNTP_FRAC_TO_US(frac) / 1000;
-  Time_setUnixEpoch(sec);
-  //set subseconds (milliseconds)
-  SetSubseconds(subsecond);
-
-  //Added to only sync one
-  sntp_stop();
-  
+  //set seconds (disregard milliseconds)
+  SetTimeSeconds(sec);
 }
 
 
